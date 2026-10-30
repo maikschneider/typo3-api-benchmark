@@ -16,6 +16,17 @@ const run = (...cmd: string[]): void => {
   }
 };
 
+// With Mutagen, files changed on the host reach the container with a delay, so a composer run
+// right after git checkout would still see the old composer.lock. Without Mutagen this is a no-op.
+const syncToContainer = (): void => {
+  Bun.spawnSync(['ddev', 'mutagen', 'sync'], { cwd: root, stderr: 'pipe', stdout: 'pipe' });
+};
+
+const packageName = (requirement: string): string => requirement.split(':')[0];
+
+const isInstalled = (requirement: string): boolean =>
+  Bun.spawnSync(['ddev', 'composer', 'show', packageName(requirement)], { cwd: root, stderr: 'pipe', stdout: 'pipe' }).exitCode === 0;
+
 const isProd = (): boolean => existsSync(join(root, '.ddev/php/zz-bench-prod.ini'));
 const composerFlags = (): string[] => (isProd() ? ['--update-no-dev', '--classmap-authoritative'] : []);
 
@@ -45,6 +56,7 @@ export function activate(contender: Contender): void {
   yaml = addUnder(yaml, 'imports', contender.isolated.siteImports);
   yaml = addUnder(yaml, 'dependencies', contender.isolated.siteDependencies);
   writeFileSync(siteConfig, yaml);
+  syncToContainer();
   refresh(contender);
 }
 
@@ -52,6 +64,11 @@ export function deactivate(contender: Contender): void {
   if (!contender.isolated) return;
   console.error(`Removing ${contender.label} again`);
   run('git', 'checkout', '--', 'composer.json', 'composer.lock', 'config/sites/main/config.yaml');
+  syncToContainer();
   run('ddev', 'composer', 'install', '--no-interaction', ...(isProd() ? ['--no-dev', '--classmap-authoritative'] : []));
+  const leftover = contender.isolated.packages.filter(isInstalled);
+  if (leftover.length > 0) {
+    throw new Error(`${contender.label} is still installed after its phase: ${leftover.map(packageName).join(', ')}`);
+  }
   refresh(contender);
 }
