@@ -1514,16 +1514,16 @@
         },
         {
             "name": "maikschneider/tca-api",
-            "version": "2.2.0",
+            "version": "2.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/maikschneider/tca-api.git",
-                "reference": "042798c89bd2c08a58e9e0a05747d4ba55763928"
+                "reference": "7de07aa8d83ed10ff3e4ec9eb70fda88998be63b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/maikschneider/tca-api/zipball/042798c89bd2c08a58e9e0a05747d4ba55763928",
-                "reference": "042798c89bd2c08a58e9e0a05747d4ba55763928",
+                "url": "https://api.github.com/repos/maikschneider/tca-api/zipball/7de07aa8d83ed10ff3e4ec9eb70fda88998be63b",
+                "reference": "7de07aa8d83ed10ff3e4ec9eb70fda88998be63b",
                 "shasum": ""
             },
             "require": {
@@ -1541,7 +1541,9 @@
                 "friendsofphp/php-cs-fixer": "^3.12",
                 "georgringer/news": "^14.0",
                 "helmich/typo3-typoscript-lint": "^3.3",
+                "maikschneider/api-key": "^1.0",
                 "move-elevator/composer-translation-validator": "^1.3",
+                "opis/json-schema": "^2.4",
                 "phpstan/extension-installer": "^1.3",
                 "saschaegerer/phpstan-typo3": "^3.0",
                 "symfony/translation": "^7.2",
@@ -1553,6 +1555,7 @@
                 "typo3/testing-framework": "^9.5"
             },
             "suggest": {
+                "maikschneider/api-key": "Stateless API key authentication: scripts and integrations call protected endpoints with X-API-Key or Authorization: Bearer",
                 "typo3/cms-lowlevel": "Provides the Configuration module in TYPO3 backend where the TCA API configuration tree is displayed"
             },
             "type": "typo3-cms-extension",
@@ -1561,7 +1564,7 @@
                     "Package": {
                         "providesPackages": []
                     },
-                    "version": "2.2.0",
+                    "version": "2.3.0",
                     "web-dir": "public",
                     "extension-key": "tca_api",
                     "cms-package-dir": "{$vendor-dir}/typo3/cms"
@@ -1598,7 +1601,7 @@
                 "issues": "https://github.com/maikschneider/tca-api/issues",
                 "source": "https://github.com/maikschneider/tca-api"
             },
-            "time": "2026-10-12T12:59:13+00:00"
+            "time": "2026-10-30T13:32:41+00:00"
         },
         {
             "name": "masterminds/html5",
