@@ -1,6 +1,6 @@
 {
     "schema": "t3flare/report/1",
-    "profile": "20261012-230528-7a7a86",
+    "profile": "20261030-164054-909720",
     "request": {
         "method": "GET",
         "host": "typo3-api-benchmark.ddev.site",
@@ -12,13 +12,13 @@
         "context": "Production"
     },
     "summary": {
-        "wallMs": 38.11,
+        "wallMs": 63.04,
         "queries": 5,
         "contentElements": 0,
         "attributedShare": 100,
         "sampled": true,
-        "peakMemory": 21606400,
-        "includedFiles": 746,
+        "peakMemory": 21647360,
+        "includedFiles": 757,
         "logLevels": [
             {
                 "level": "debug",
@@ -28,25 +28,31 @@
         "exception": null
     },
     "categories": {
-        "bootstrap": 31,
-        "middleware": 6
+        "bootstrap": 50.5,
+        "middleware": 8.5
     },
     "units": [
         {
             "unit": "bootstrap: Bootstrap::init",
-            "ms": 28,
+            "ms": 45.5,
             "queries": 0,
             "queryMs": 0
         },
         {
             "unit": "middleware: maikschneider/tca-api/middleware",
-            "ms": 6,
+            "ms": 8.5,
             "queries": 5,
-            "queryMs": 1.87
+            "queryMs": 3.76
         },
         {
             "unit": "bootstrap: Application / middleware stack build",
-            "ms": 3,
+            "ms": 3.5,
+            "queries": 0,
+            "queryMs": 0
+        },
+        {
+            "unit": "bootstrap: Bootstrap::createPackageManager",
+            "ms": 1.5,
             "queries": 0,
             "queryMs": 0
         }

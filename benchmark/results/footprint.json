@@ -276,7 +276,7 @@
       },
       {
         "path": "Configuration/Routes/Api.yaml",
-        "lines": 42
+        "lines": 50
       },
       {
         "path": "Configuration/Services.yaml",
@@ -295,7 +295,7 @@
         "lines": 11
       }
     ],
-    "lines": 281,
+    "lines": 289,
     "classes": 6,
     "outside": [
       "site set `typo3-api-benchmark/extbase`",
