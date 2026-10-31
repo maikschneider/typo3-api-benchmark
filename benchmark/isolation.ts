@@ -7,7 +7,8 @@ import type { Contender } from './contenders';
 // composer.lock and the site config from git, so uncommitted changes to those files are lost.
 
 const root = join(import.meta.dir, '..');
-const siteConfig = join(root, 'config/sites/main/config.yaml');
+const siteConfigPath = 'config/sites/main/config.yaml';
+const siteConfig = join(root, siteConfigPath);
 
 const run = (...cmd: string[]): void => {
   const result = Bun.spawnSync(cmd, { cwd: root, stderr: 'pipe', stdout: 'pipe' });
@@ -17,9 +18,22 @@ const run = (...cmd: string[]): void => {
 };
 
 // With Mutagen, files changed on the host reach the container with a delay, so a composer run
-// right after git checkout would still see the old composer.lock. Without Mutagen this is a no-op.
-const syncToContainer = (): void => {
-  Bun.spawnSync(['ddev', 'mutagen', 'sync'], { cwd: root, stderr: 'pipe', stdout: 'pipe' });
+// right after a host-side write would still see the old file. Writing the same content inside
+// the container as well makes it independent of the sync, which can also stall for hours.
+const write = (path: string, content: string): void => {
+  writeFileSync(join(root, path), content);
+  const result = Bun.spawnSync(['ddev', 'exec', 'sh', '-c', `cat > ${path}`], { cwd: root, stdin: Buffer.from(content), stderr: 'pipe', stdout: 'pipe' });
+  if (result.exitCode !== 0) {
+    throw new Error(`Writing ${path} in the container failed:\n${result.stderr.toString()}`);
+  }
+};
+
+const committed = (path: string): string => {
+  const result = Bun.spawnSync(['git', 'show', `HEAD:${path}`], { cwd: root, stderr: 'pipe', stdout: 'pipe' });
+  if (result.exitCode !== 0) {
+    throw new Error(`git show HEAD:${path} failed:\n${result.stderr.toString()}`);
+  }
+  return result.stdout.toString();
 };
 
 const packageName = (requirement: string): string => requirement.split(':')[0];
@@ -55,16 +69,16 @@ export function activate(contender: Contender): void {
   let yaml = readFileSync(siteConfig, 'utf8');
   yaml = addUnder(yaml, 'imports', contender.isolated.siteImports);
   yaml = addUnder(yaml, 'dependencies', contender.isolated.siteDependencies);
-  writeFileSync(siteConfig, yaml);
-  syncToContainer();
+  write(siteConfigPath, yaml);
   refresh(contender);
 }
 
 export function deactivate(contender: Contender): void {
   if (!contender.isolated) return;
   console.error(`Removing ${contender.label} again`);
-  run('git', 'checkout', '--', 'composer.json', 'composer.lock', 'config/sites/main/config.yaml');
-  syncToContainer();
+  for (const path of ['composer.json', 'composer.lock', siteConfigPath]) {
+    write(path, committed(path));
+  }
   run('ddev', 'composer', 'install', '--no-interaction', ...(isProd() ? ['--no-dev', '--classmap-authoritative'] : []));
   const leftover = contender.isolated.packages.filter(isInstalled);
   if (leftover.length > 0) {
