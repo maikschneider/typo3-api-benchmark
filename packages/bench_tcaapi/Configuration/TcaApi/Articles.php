@@ -7,8 +7,8 @@ return [
         'resourceType' => 'Article',
     ],
     'columns' => [
-        'author' => ['embed' => true],
-        'tags' => ['embed' => true],
+        'author' => ['embed' => ['columns' => ['name']]],
+        'tags' => ['embed' => ['columns' => ['title']]],
         'categories' => ['embed' => true],
     ],
     'order' => [

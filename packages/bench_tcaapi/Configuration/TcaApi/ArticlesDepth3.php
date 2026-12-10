@@ -11,7 +11,7 @@ return [
         'teaser' => ['groups' => ['list', 'show']],
         'published' => ['groups' => ['list', 'show']],
         'reading_time' => ['groups' => ['list', 'show']],
-        'author' => ['groups' => ['list', 'show'], 'embed' => ['depth' => 3]],
+        'author' => ['groups' => ['list', 'show'], 'embed' => ['depth' => 3, 'columns' => ['name', 'organization']]],
     ],
     'order' => [
         'default' => ['uid' => 'asc'],

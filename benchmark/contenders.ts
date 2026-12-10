@@ -39,7 +39,7 @@ export const contenders: Contender[] = [
     list: (page, size) => `/_api/articles?page=${page}&itemsPerPage=${size}`,
     item: (uid) => `/_api/articles/${uid}`,
     depth: (depth, page, size) => `/_api/articles-depth-${depth}?page=${page}&itemsPerPage=${size}`,
-    depthFiles: ['Configuration/TcaApi/ArticlesDepth*.php'],
+    depthFiles: ['Configuration/TcaApi/ArticlesDepth*.php', 'Configuration/TcaApi/Organizations.php', 'Configuration/TcaApi/Countries.php'],
     projectConfig: ['site set `maikschneider/tca-api`'],
     openApi: { url: '/_api/openapi.json' },
   },
