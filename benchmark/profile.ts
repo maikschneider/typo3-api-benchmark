@@ -1,6 +1,6 @@
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { contenders } from './contenders';
+import { BASE_URL, contenders } from './contenders';
 import { get } from './http';
 import { activate, deactivate } from './isolation';
 
@@ -37,7 +37,8 @@ for (const contender of contenders) {
   try {
     ddev('exec', 'vendor/bin/typo3', 'cache:flush');
     await get(contender.list(400, 20));
-    ddev('t3flare', contender.list(7, 20));
+    // ddev passes the arguments through a shell, and DDEV_PRIMARY_URL is http without mkcert.
+    ddev('t3flare', `'${BASE_URL}${contender.list(7, 20)}'`, '--insecure');
     json = ddev('exec', 'vendor/bin/typo3', 't3flare:report', 'latest', '--format=json');
   } finally {
     deactivate(contender);

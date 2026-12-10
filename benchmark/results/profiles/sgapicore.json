@@ -1,6 +1,6 @@
 {
     "schema": "t3flare/report/1",
-    "profile": "20261030-164059-cd3344",
+    "profile": "20261210-103810-2e16a9",
     "request": {
         "method": "GET",
         "host": "typo3-api-benchmark.ddev.site",
@@ -8,12 +8,12 @@
     },
     "environment": {
         "typo3": "14.3.8",
-        "php": "8.4.22",
+        "php": "8.4.27",
         "context": "Production"
     },
     "summary": {
-        "wallMs": 51.55,
-        "queries": 38,
+        "wallMs": 163.59,
+        "queries": 57,
         "contentElements": 0,
         "attributedShare": 100,
         "sampled": true,
@@ -28,42 +28,96 @@
         "exception": null
     },
     "categories": {
-        "bootstrap": 31.5,
-        "middleware": 19
+        "bootstrap": 97.5,
+        "middleware": 66
     },
     "units": [
         {
             "unit": "bootstrap: Bootstrap::init",
-            "ms": 28,
+            "ms": 88,
             "queries": 0,
             "queryMs": 0
         },
         {
             "unit": "middleware: sgalinski/sg-apicore/api-request",
-            "ms": 10.5,
-            "queries": 37,
-            "queryMs": 4.9
+            "ms": 52.5,
+            "queries": 56,
+            "queryMs": 25.22
         },
         {
             "unit": "middleware: sgalinski/sg-apicore/api-typoscript",
-            "ms": 5.5,
+            "ms": 10,
             "queries": 1,
-            "queryMs": 0.43
+            "queryMs": 0.55
         },
         {
             "unit": "bootstrap: Application / middleware stack build",
-            "ms": 3,
-            "queries": 0,
-            "queryMs": 0
-        },
-        {
-            "unit": "middleware: typo3/cms-frontend/authentication",
-            "ms": 3,
+            "ms": 6,
             "queries": 0,
             "queryMs": 0
         },
         {
             "unit": "bootstrap: autoload / entry script",
+            "ms": 1.5,
+            "queries": 0,
+            "queryMs": 0
+        },
+        {
+            "unit": "middleware: typo3/cms-frontend/site",
+            "ms": 1,
+            "queries": 0,
+            "queryMs": 0
+        },
+        {
+            "unit": "bootstrap: Bootstrap::initializeErrorHandling",
+            "ms": 0.5,
+            "queries": 0,
+            "queryMs": 0
+        },
+        {
+            "unit": "bootstrap: Bootstrap::createPackageManager",
+            "ms": 0.5,
+            "queries": 0,
+            "queryMs": 0
+        },
+        {
+            "unit": "bootstrap: Bootstrap::createCache",
+            "ms": 0.5,
+            "queries": 0,
+            "queryMs": 0
+        },
+        {
+            "unit": "bootstrap: Bootstrap::checkEncryptionKey",
+            "ms": 0.5,
+            "queries": 0,
+            "queryMs": 0
+        },
+        {
+            "unit": "middleware: typo3/cms-core/request-token-middleware",
+            "ms": 0.5,
+            "queries": 0,
+            "queryMs": 0
+        },
+        {
+            "unit": "middleware: typo3/cms-frontend/authentication",
+            "ms": 0.5,
+            "queries": 0,
+            "queryMs": 0
+        },
+        {
+            "unit": "middleware: sgalinski/sg-apicore/api-auth",
+            "ms": 0.5,
+            "queries": 0,
+            "queryMs": 0
+        },
+        {
+            "unit": "middleware: sgalinski/sg-apicore/api-cache",
+            "ms": 0.5,
+            "queries": 0,
+            "queryMs": 0
+        },
+        {
+            "unit": "middleware: sgalinski/sg-apicore/api-setup",
             "ms": 0.5,
             "queries": 0,
             "queryMs": 0
@@ -72,39 +126,24 @@
     "findings": [
         {
             "rule": "repeated-query",
-            "severity": "notice",
-            "title": "page repeats 3 statements 35 times (2.0 ms)",
+            "severity": "critical",
+            "title": "page repeats 3 statements 54 times (21.1 ms)",
             "scope": "page",
-            "detail": "15× SELECT * FROM `tx_bench_tag` WHERE (`uid` = ?) AND (((`tx_bench_tag`.`deleted` = ?) AND (`tx_bench_tag`.`hidden` = ?))) · 10× SELECT `uid_foreign` FROM `tx_bench_article_tag_mm` WHERE `uid_local` = ? · 10× SELECT * FROM `tx_bench_author` WHERE (`uid` = ?) AND (((`tx_bench_author`.`deleted` = ?) AND (`tx_bench_author`.`hidden` = ?)))",
+            "detail": "20× SELECT `uid_foreign` FROM `tx_bench_article_tag_mm` WHERE `uid_local` = ? · 20× SELECT * FROM `tx_bench_author` WHERE (`uid` = ?) AND (((`tx_bench_author`.`deleted` = ?) AND (`tx_bench_author`.`hidden` = ?))) · 14× SELECT * FROM `tx_bench_tag` WHERE (`uid` = ?) AND (((`tx_bench_tag`.`deleted` = ?) AND (`tx_bench_tag`.`hidden` = ?)))",
             "whenThisIsFine": "A handful of cheap, indexed lookups in a menu of fixed size can be fine. It becomes a problem when the count grows with content: fetch the rows for all items in one query instead (for files: one FilesProcessor/FileRepository call over all records).",
             "fix": "load the rows for all items in one query (`IN (...)`), or one `FilesProcessor` / `FileRepository` call over all records, and index the result in PHP.",
             "documentation": "https://github.com/maikschneider/t3flare/blob/main/Documentation/Rules/RepeatedQuery.md",
-            "impactMs": 1.98,
+            "impactMs": 21.1,
             "evidence": [
                 {
-                    "summary": "15× SELECT * FROM `tx_bench_tag` WHERE (`uid` = ?) AND (((`tx_bench_tag`.`deleted` = ?) AND (`tx_bench_tag`.`hidden` = ?))) (0.5 ms)",
-                    "count": 15,
-                    "sql": "SELECT * FROM `tx_bench_tag` WHERE (`uid` = ?) AND (((`tx_bench_tag`.`deleted` = ?) AND (`tx_bench_tag`.`hidden` = ?)))",
-                    "ms": 0.51,
-                    "callSites": [
-                        {
-                            "site": "SGalinski\\SgApiCore\\Mapper\\TcaMapper::transformValue (vendor/sgalinski/sg-apicore/Classes/Mapper/TcaMapper.php:419)",
-                            "count": 15,
-                            "function": "SGalinski\\SgApiCore\\Mapper\\TcaMapper::transformValue",
-                            "file": "vendor/sgalinski/sg-apicore/Classes/Mapper/TcaMapper.php",
-                            "line": 419
-                        }
-                    ]
-                },
-                {
-                    "summary": "10× SELECT `uid_foreign` FROM `tx_bench_article_tag_mm` WHERE `uid_local` = ? (1.0 ms)",
-                    "count": 10,
+                    "summary": "20× SELECT `uid_foreign` FROM `tx_bench_article_tag_mm` WHERE `uid_local` = ? (12.7 ms)",
+                    "count": 20,
                     "sql": "SELECT `uid_foreign` FROM `tx_bench_article_tag_mm` WHERE `uid_local` = ?",
-                    "ms": 0.95,
+                    "ms": 12.67,
                     "callSites": [
                         {
                             "site": "SGalinski\\SgApiCore\\Mapper\\TcaMapper::transformValue (vendor/sgalinski/sg-apicore/Classes/Mapper/TcaMapper.php:402)",
-                            "count": 10,
+                            "count": 20,
                             "function": "SGalinski\\SgApiCore\\Mapper\\TcaMapper::transformValue",
                             "file": "vendor/sgalinski/sg-apicore/Classes/Mapper/TcaMapper.php",
                             "line": 402
@@ -112,22 +151,37 @@
                     ]
                 },
                 {
-                    "summary": "10× SELECT * FROM `tx_bench_author` WHERE (`uid` = ?) AND (((`tx_bench_author`.`deleted` = ?) AND (`tx_bench_author`.`hidden` = ?))) (0.5 ms)",
-                    "count": 10,
+                    "summary": "20× SELECT * FROM `tx_bench_author` WHERE (`uid` = ?) AND (((`tx_bench_author`.`deleted` = ?) AND (`tx_bench_author`.`hidden` = ?))) (4.1 ms)",
+                    "count": 20,
                     "sql": "SELECT * FROM `tx_bench_author` WHERE (`uid` = ?) AND (((`tx_bench_author`.`deleted` = ?) AND (`tx_bench_author`.`hidden` = ?)))",
-                    "ms": 0.52,
+                    "ms": 4.09,
                     "callSites": [
                         {
                             "site": "SGalinski\\SgApiCore\\Mapper\\TcaMapper::transformValue (vendor/sgalinski/sg-apicore/Classes/Mapper/TcaMapper.php:486)",
-                            "count": 10,
+                            "count": 20,
                             "function": "SGalinski\\SgApiCore\\Mapper\\TcaMapper::transformValue",
                             "file": "vendor/sgalinski/sg-apicore/Classes/Mapper/TcaMapper.php",
                             "line": 486
                         }
                     ]
+                },
+                {
+                    "summary": "14× SELECT * FROM `tx_bench_tag` WHERE (`uid` = ?) AND (((`tx_bench_tag`.`deleted` = ?) AND (`tx_bench_tag`.`hidden` = ?))) (4.3 ms)",
+                    "count": 14,
+                    "sql": "SELECT * FROM `tx_bench_tag` WHERE (`uid` = ?) AND (((`tx_bench_tag`.`deleted` = ?) AND (`tx_bench_tag`.`hidden` = ?)))",
+                    "ms": 4.35,
+                    "callSites": [
+                        {
+                            "site": "SGalinski\\SgApiCore\\Mapper\\TcaMapper::transformValue (vendor/sgalinski/sg-apicore/Classes/Mapper/TcaMapper.php:419)",
+                            "count": 14,
+                            "function": "SGalinski\\SgApiCore\\Mapper\\TcaMapper::transformValue",
+                            "file": "vendor/sgalinski/sg-apicore/Classes/Mapper/TcaMapper.php",
+                            "line": 419
+                        }
+                    ]
                 }
             ],
-            "agentPrompt": "T3Flare found a performance issue in the page `GET typo3-api-benchmark.ddev.site/_sgapi/bench/v1/articles` of a TYPO3 14.3.8 project (application context: Production).\n\nProblem (notice): page repeats 3 statements 35 times (2.0 ms)\n\nEvidence:\n- 15× SELECT * FROM `tx_bench_tag` WHERE (`uid` = ?) AND (((`tx_bench_tag`.`deleted` = ?) AND (`tx_bench_tag`.`hidden` = ?))) (0.5 ms)\n  - called 15× from SGalinski\\SgApiCore\\Mapper\\TcaMapper::transformValue (vendor/sgalinski/sg-apicore/Classes/Mapper/TcaMapper.php:419)\n- 10× SELECT `uid_foreign` FROM `tx_bench_article_tag_mm` WHERE `uid_local` = ? (1.0 ms)\n  - called 10× from SGalinski\\SgApiCore\\Mapper\\TcaMapper::transformValue (vendor/sgalinski/sg-apicore/Classes/Mapper/TcaMapper.php:402)\n- 10× SELECT * FROM `tx_bench_author` WHERE (`uid` = ?) AND (((`tx_bench_author`.`deleted` = ?) AND (`tx_bench_author`.`hidden` = ?))) (0.5 ms)\n  - called 10× from SGalinski\\SgApiCore\\Mapper\\TcaMapper::transformValue (vendor/sgalinski/sg-apicore/Classes/Mapper/TcaMapper.php:486)\n\nCall sites under vendor/ are TYPO3 core or third-party code: do not patch them. Find the project code, TypoScript or configuration that makes them run this often.\n\nDocumented fix: load the rows for all items in one query (`IN (...)`), or one `FilesProcessor` / `FileRepository` call over all records, and index the result in PHP.\n\nLeave the code unchanged if: A handful of cheap, indexed lookups in a menu of fixed size can be fine. It becomes a problem when the count grows with content: fetch the rows for all items in one query instead (for files: one FilesProcessor/FileRepository call over all records).\n\nTask: locate the responsible code (file and line), explain the cause in one or two sentences, then make the smallest change that removes it without changing what the page shows. Verify by profiling again with `vendor/bin/typo3 t3flare:profile https://typo3-api-benchmark.ddev.site/_sgapi/bench/v1/articles` (or `ddev t3flare /_sgapi/bench/v1/articles`) and check that this finding is gone or much smaller.\nDetails: https://github.com/maikschneider/t3flare/blob/main/Documentation/Rules/RepeatedQuery.md"
+            "agentPrompt": "T3Flare found a performance issue in the page `GET typo3-api-benchmark.ddev.site/_sgapi/bench/v1/articles` of a TYPO3 14.3.8 project (application context: Production).\n\nProblem (critical): page repeats 3 statements 54 times (21.1 ms)\n\nEvidence:\n- 20× SELECT `uid_foreign` FROM `tx_bench_article_tag_mm` WHERE `uid_local` = ? (12.7 ms)\n  - called 20× from SGalinski\\SgApiCore\\Mapper\\TcaMapper::transformValue (vendor/sgalinski/sg-apicore/Classes/Mapper/TcaMapper.php:402)\n- 20× SELECT * FROM `tx_bench_author` WHERE (`uid` = ?) AND (((`tx_bench_author`.`deleted` = ?) AND (`tx_bench_author`.`hidden` = ?))) (4.1 ms)\n  - called 20× from SGalinski\\SgApiCore\\Mapper\\TcaMapper::transformValue (vendor/sgalinski/sg-apicore/Classes/Mapper/TcaMapper.php:486)\n- 14× SELECT * FROM `tx_bench_tag` WHERE (`uid` = ?) AND (((`tx_bench_tag`.`deleted` = ?) AND (`tx_bench_tag`.`hidden` = ?))) (4.3 ms)\n  - called 14× from SGalinski\\SgApiCore\\Mapper\\TcaMapper::transformValue (vendor/sgalinski/sg-apicore/Classes/Mapper/TcaMapper.php:419)\n\nCall sites under vendor/ are TYPO3 core or third-party code: do not patch them. Find the project code, TypoScript or configuration that makes them run this often.\n\nDocumented fix: load the rows for all items in one query (`IN (...)`), or one `FilesProcessor` / `FileRepository` call over all records, and index the result in PHP.\n\nLeave the code unchanged if: A handful of cheap, indexed lookups in a menu of fixed size can be fine. It becomes a problem when the count grows with content: fetch the rows for all items in one query instead (for files: one FilesProcessor/FileRepository call over all records).\n\nTask: locate the responsible code (file and line), explain the cause in one or two sentences, then make the smallest change that removes it without changing what the page shows. Verify by profiling again with `vendor/bin/typo3 t3flare:profile https://typo3-api-benchmark.ddev.site/_sgapi/bench/v1/articles` (or `ddev t3flare /_sgapi/bench/v1/articles`) and check that this finding is gone or much smaller.\nDetails: https://github.com/maikschneider/t3flare/blob/main/Documentation/Rules/RepeatedQuery.md"
         }
     ]
 }

@@ -1514,16 +1514,16 @@
         },
         {
             "name": "maikschneider/tca-api",
-            "version": "2.3.0",
+            "version": "2.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/maikschneider/tca-api.git",
-                "reference": "7de07aa8d83ed10ff3e4ec9eb70fda88998be63b"
+                "reference": "71886368ecceb705543aedb458a6f33a5851f1ea"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/maikschneider/tca-api/zipball/7de07aa8d83ed10ff3e4ec9eb70fda88998be63b",
-                "reference": "7de07aa8d83ed10ff3e4ec9eb70fda88998be63b",
+                "url": "https://api.github.com/repos/maikschneider/tca-api/zipball/71886368ecceb705543aedb458a6f33a5851f1ea",
+                "reference": "71886368ecceb705543aedb458a6f33a5851f1ea",
                 "shasum": ""
             },
             "require": {
@@ -1564,7 +1564,7 @@
                     "Package": {
                         "providesPackages": []
                     },
-                    "version": "2.3.0",
+                    "version": "2.4.0",
                     "web-dir": "public",
                     "extension-key": "tca_api",
                     "cms-package-dir": "{$vendor-dir}/typo3/cms"
@@ -1601,7 +1601,8 @@
                 "issues": "https://github.com/maikschneider/tca-api/issues",
                 "source": "https://github.com/maikschneider/tca-api"
             },
-            "time": "2026-10-30T13:32:41+00:00"
+            "time": "2026-12-07T05:44:04+00:00",
+            "published-time": "2026-12-07T05:48:06+00:00"
         },
         {
             "name": "masterminds/html5",
@@ -7840,5 +7841,5 @@
         "php": "^8.4"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }

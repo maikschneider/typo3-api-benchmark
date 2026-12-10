@@ -32,9 +32,17 @@
         {
           "path": "Configuration/TcaApi/ArticlesDepth3.php",
           "lines": 21
+        },
+        {
+          "path": "Configuration/TcaApi/Countries.php",
+          "lines": 9
+        },
+        {
+          "path": "Configuration/TcaApi/Organizations.php",
+          "lines": 9
         }
       ],
-      "lines": 83
+      "lines": 101
     }
   },
   "t3api": {
